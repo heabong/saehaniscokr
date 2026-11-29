@@ -314,7 +314,7 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
       <div class="popup-drag-dots"><span></span><span></span><span></span></div>
       드래그하여 이동
     </div>
-    <button class="popup-close-btn" onclick="closePopup()">✕ 닫기</button>
+    <button class="popup-close-btn" onclick="document.getElementById('popup').style.display='none'">✕ 닫기</button>
   </div>
   <div class="popup-body">
     <div class="popup-left">
@@ -573,7 +573,7 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
     <div class="office-copy reveal-right">
       <span class="sec-eyebrow">ILSAN BRANCH</span>
       <div class="big-title">새한신용정보<br>일산지사</div>
-      <p>경기도 고양시 일산 지역을 직접 담당하는 새한신용정보 공식 일산지사입니다. 지역 밀착형 서비스로 신속하게 채권을 해결합니다.</p>
+      <p>경기도 고양시 일산 지역에서 수도권 전지역을 직접 담당하는 새한신용정보 공식 일산지사입니다. 지역 밀착형 서비스로 신속하게 채권을 해결합니다.</p>
       <div class="office-info">
         <div class="office-info-row"><span class="office-info-label">주소</span><span class="office-info-val">경기도 고양시 일산동구 장백로 204, 203호 (보림빌딩)</span></div>
         <div class="office-info-row"><span class="office-info-label">상담</span><span class="office-info-val">1800-5549 (수신자 부담 · 무료)</span></div>
@@ -631,100 +631,177 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
 
 <script>
 /* ── 팝업 ── */
-try{ if(localStorage.getItem('popupClosed')===new Date().toDateString()) document.getElementById('popup').style.display='none'; }catch(e){}
-function closePopup(){ document.getElementById('popup').style.display='none'; }
-function closeToday(){ try{localStorage.setItem('popupClosed',new Date().toDateString());}catch(e){} closePopup(); }
+function hidePopupNow() {
+  var p = document.getElementById('popup');
+  if (p) p.style.display = 'none';
+}
+try {
+  if (localStorage.getItem('popupClosed') === new Date().toDateString()) {
+    hidePopupNow();
+  }
+} catch (e) {}
+
+function closePopup() {
+  hidePopupNow();
+}
+
+function closeToday() {
+  try {
+    localStorage.setItem('popupClosed', new Date().toDateString());
+  } catch (e) {}
+  hidePopupNow();
+}
 
 /* ── 팝업 드래그 ── */
-(function(){
-  const popup=document.getElementById('popup'),handle=document.getElementById('popupHandle');
-  let drag=false,ox=0,oy=0;
-  function start(cx,cy){drag=true;const r=popup.getBoundingClientRect();ox=cx-r.left;oy=cy-r.top;popup.style.transform='none';popup.style.left=r.left+'px';popup.style.top=r.top+'px';}
-  function move(cx,cy){if(!drag)return;popup.style.left=(cx-ox)+'px';popup.style.top=(cy-oy)+'px';}
-  handle.addEventListener('mousedown',e=>{start(e.clientX,e.clientY);e.preventDefault();});
-  document.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
-  document.addEventListener('mouseup',()=>drag=false);
-  handle.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY);},{passive:true});
-  document.addEventListener('touchmove',e=>{if(!drag)return;const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
-  document.addEventListener('touchend',()=>drag=false);
+(function () {
+  var popup = document.getElementById('popup');
+  var handle = document.getElementById('popupHandle');
+  if (!popup || !handle) return;
+  var drag = false, ox = 0, oy = 0;
+
+  function start(cx, cy) {
+    drag = true;
+    var r = popup.getBoundingClientRect();
+    ox = cx - r.left;
+    oy = cy - r.top;
+    popup.style.transform = 'none';
+    popup.style.left = r.left + 'px';
+    popup.style.top = r.top + 'px';
+  }
+  function move(cx, cy) {
+    if (!drag) return;
+    popup.style.left = (cx - ox) + 'px';
+    popup.style.top = (cy - oy) + 'px';
+  }
+
+  handle.addEventListener('mousedown', function (e) {
+    start(e.clientX, e.clientY);
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', function (e) {
+    move(e.clientX, e.clientY);
+  });
+  document.addEventListener('mouseup', function () {
+    drag = false;
+  });
+  handle.addEventListener('touchstart', function (e) {
+    if (!e.touches || !e.touches[0]) return;
+    var t = e.touches[0];
+    start(t.clientX, t.clientY);
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!drag || !e.touches || !e.touches[0]) return;
+    var t = e.touches[0];
+    move(t.clientX, t.clientY);
+    e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchend', function () {
+    drag = false;
+  });
 })();
 
 /* ── 히어로 이미지 로드 애니메이션 ── */
-window.addEventListener('load',()=>{document.getElementById('heroBg').classList.add('loaded');});
+window.addEventListener('load', function () {
+  var bg = document.getElementById('heroBg');
+  if (bg) bg.classList.add('loaded');
+});
 
-/* ── 스크롤 NAV 효과 ── */
-window.addEventListener('scroll',()=>{
-  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50);
-  /* 패럴랙스 */
-  const el=document.querySelector('[style*="parallax"]');
-  if(el) el.style.setProperty('--parallax', (window.scrollY*0.3)+'px');
-},{ passive:true });
+/* ── 스크롤 NAV & 패럴랙스 ── */
+window.addEventListener('scroll', function () {
+  var nav = document.getElementById('mainNav');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+  var el = document.querySelector('[style*="parallax"]');
+  if (el) el.style.setProperty('--parallax', (window.scrollY * 0.3) + 'px');
+}, { passive: true });
 
 /* ── 스크롤 reveal 애니메이션 ── */
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
-},{threshold:0.12});
-document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
+if ('IntersectionObserver' in window) {
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function (el) {
+    observer.observe(el);
+  });
+} else {
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function (el) {
+    el.classList.add('visible');
+  });
+}
 
 /* ── 숫자 카운터 ── */
-function animateCounter(el,target,duration=1800){
-  let start=0,startTime=null;
-  function step(ts){
-    if(!startTime) startTime=ts;
-    const progress=Math.min((ts-startTime)/duration,1);
-    const ease=1-Math.pow(1-progress,4);
-    el.textContent=Math.floor(ease*target).toLocaleString();
-    if(progress<1) requestAnimationFrame(step);
-    else el.textContent=target.toLocaleString();
+function animateCounter(el, target, duration) {
+  duration = duration || 1800;
+  var startTime = null;
+  function step(ts) {
+    if (!startTime) startTime = ts;
+    var progress = Math.min((ts - startTime) / duration, 1);
+    var ease = 1 - Math.pow(1 - progress, 4);
+    el.textContent = Math.floor(ease * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target.toLocaleString();
   }
   requestAnimationFrame(step);
 }
-const counterObserver=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('[data-target]').forEach(el=>{
-        animateCounter(el,parseInt(el.dataset.target));
-      });
-      counterObserver.unobserve(e.target);
-    }
+if ('IntersectionObserver' in window) {
+  var counterObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('[data-target]').forEach(function (el) {
+          animateCounter(el, parseInt(el.dataset.target, 10));
+        });
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.stats').forEach(function (el) {
+    counterObserver.observe(el);
   });
-},{threshold:0.5});
-document.querySelectorAll('.stats').forEach(el=>counterObserver.observe(el));
+}
 
 /* ── FAQ ── */
-function toggleFaq(qEl){
-  const item=qEl.parentElement;
-  const wasOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));
-  if(!wasOpen) item.classList.add('open');
+function toggleFaq(qEl) {
+  var item = qEl && qEl.parentElement;
+  if (!item) return;
+  var wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function (f) {
+    f.classList.remove('open');
+  });
+  if (!wasOpen) item.classList.add('open');
 }
-/* ── 채팅 ── */
-const KAKAO_CHAT_URL = 'https://open.kakao.com/o/sznuzxhi';
-const replies = [
+
+/* ── 채팅 + 카카오톡 오픈채팅 연결 ── */
+var KAKAO_CHAT_URL = 'https://open.kakao.com/o/sznuzxhi';
+var replies = [
   '채권 금액과 발생 시기를 알려주시면 더 정확한 안내가 가능합니다.',
   '연락 가능한 번호를 남겨주시면 새한신용정보 일산지사에서 직접 연락드리겠습니다.',
   '더 빠른 상담은 1800-5549 또는 010-8266-5779로 전화 주세요.',
   '새한신용정보 일산지사에서 확인 후 신속히 답변드리겠습니다.'
 ];
-let ri = 0;
+var ri = 0;
 
 function sendMsg() {
-  const inp = document.getElementById('chatInput');
-  const box = document.getElementById('chatMessages');
-  const txt = inp.value.trim();
+  var inp = document.getElementById('chatInput');
+  var box = document.getElementById('chatMessages');
+  if (!inp || !box) return;
+  var txt = inp.value.trim();
   if (!txt) return;
 
-  const u = document.createElement('div');
+  var u = document.createElement('div');
   u.className = 'cw-msg user';
   u.textContent = txt;
   box.appendChild(u);
   inp.value = '';
   box.scrollTop = box.scrollHeight;
 
-  setTimeout(() => {
-    const b = document.createElement('div');
+  setTimeout(function () {
+    var b = document.createElement('div');
     b.className = 'cw-msg bot';
-    const replyText = replies[ri++ % replies.length];
+    var replyText = replies[ri++ % replies.length];
     b.innerHTML =
       replyText +
       '<br><a href="' +
@@ -734,3 +811,10 @@ function sendMsg() {
     box.scrollTop = box.scrollHeight;
   }, 700);
 }
+</script>
+<script src="js/shs-data.js"></script>
+<script>
+try { if (window.SHS && typeof SHS.applyAll === 'function') SHS.applyAll(); } catch (e) {}
+</script>
+</body>
+</html>
