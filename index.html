@@ -36,10 +36,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:#fff;color:#1e2028;line-he
 .neon-line{position:absolute;width:200%;height:5px;background:linear-gradient(90deg,transparent,#00ffb3,#00e5a0,transparent);border-radius:4px;transform:rotate(-35deg);box-shadow:0 0 30px #00e5a0;}
 .neon-line2{position:absolute;width:200%;height:3px;background:linear-gradient(90deg,transparent,#00c896,transparent);border-radius:4px;transform:rotate(-35deg) translateY(-40px);opacity:0.4;}
 .popup-right-label{font-size:13px;color:rgba(255,255,255,0.7);text-align:center;z-index:2;line-height:1.8;font-weight:600;}
-.popup-bottom{background:#f4f6fb;padding:0.85rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #e0e4f0;}
-.popup-cta{background:#e8400c;color:#fff;font-size:12px;font-weight:700;font-family:'Noto Sans KR',sans-serif;padding:8px 14px;border-radius:50px;border:none;cursor:pointer;white-space:nowrap;}
-.popup-chat-btn{background:#fee500;color:#191919;font-size:12px;font-weight:700;font-family:'Noto Sans KR',sans-serif;padding:8px 14px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
-@media(max-width:768px){.popup-chat-btn{display:none;}}
+.popup-bottom{background:#f4f6fb;padding:0.9rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid #e0e4f0;}
+.popup-cta{background:#e8400c;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans KR',sans-serif;padding:9px 18px;border-radius:50px;border:none;cursor:pointer;}
+.popup-close-row{display:flex;align-items:center;gap:1rem;}
 .popup-today{font-size:11px;color:#888;cursor:pointer;}
 .popup-close-btn{font-size:11px;color:#888;cursor:pointer;background:none;border:none;font-family:'Noto Sans KR',sans-serif;}
 
@@ -314,7 +313,7 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
       <div class="popup-drag-dots"><span></span><span></span><span></span></div>
       드래그하여 이동
     </div>
-    <button class="popup-close-btn" onclick="document.getElementById('popup').style.display='none'">✕ 닫기</button>
+    <button class="popup-close-btn" onclick="closePopup()">✕ 닫기</button>
   </div>
   <div class="popup-body">
     <div class="popup-left">
@@ -329,14 +328,13 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
       </div>
     </div>
   </div>
-<div class="popup-bottom">
-  <button class="popup-cta" onclick="window.open('tel:010-8266-5779')">📞 1800-5549 무료 상담</button>
-  <a class="popup-chat-btn" href="https://open.kakao.com/o/sznuzxhi" target="_blank" rel="noopener noreferrer">💬 PC사용자 채팅문의</a>
-  <div class="popup-close-row">
-    <span class="popup-today" onclick="closeToday()">오늘 하루 보지 않기</span>
-    <button class="popup-close-btn" onclick="closePopup()">✕ 닫기</button>
+  <div class="popup-bottom">
+    <button class="popup-cta" onclick="window.open('tel:010-8266-5779')">📞 1800-5549 무료 상담</button>
+    <div class="popup-close-row">
+      <span class="popup-today" onclick="closeToday()">오늘 하루 보지 않기</span>
+      <button class="popup-close-btn" onclick="closePopup()">✕ 닫기</button>
+    </div>
   </div>
-</div>
 </div>
 
 <!-- ══ QUICK MENU ══ -->
@@ -364,7 +362,7 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
       <li><a href="pages/contact.html">연락처</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="nav-sub-btn" onclick="window.open('tel:010-8266-5779')">일산지사 담당자 직통</button>
+      <button class="nav-sub-btn" onclick="window.open('tel:010-8266-5779')">일산지사 직통</button>
       <button class="nav-call-btn" onclick="window.open('tel:010-8266-5779')">📞 1800-5549</button>
     </div>
   </div>
@@ -573,7 +571,7 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
     <div class="office-copy reveal-right">
       <span class="sec-eyebrow">ILSAN BRANCH</span>
       <div class="big-title">새한신용정보<br>일산지사</div>
-      <p>경기도 고양시 일산 지역에서 수도권 전지역을 직접 담당하는 새한신용정보 공식 일산지사입니다. 지역 밀착형 서비스로 신속하게 채권을 해결합니다.</p>
+      <p>경기도 고양시 일산 지역을 직접 담당하는 새한신용정보 공식 일산지사입니다. 지역 밀착형 서비스로 신속하게 채권을 해결합니다.</p>
       <div class="office-info">
         <div class="office-info-row"><span class="office-info-label">주소</span><span class="office-info-val">경기도 고양시 일산동구 장백로 204, 203호 (보림빌딩)</span></div>
         <div class="office-info-row"><span class="office-info-label">상담</span><span class="office-info-val">1800-5549 (수신자 부담 · 무료)</span></div>
@@ -631,190 +629,91 @@ footer{background:#0a0a0a;padding:4rem 2.4rem 2.4rem;}
 
 <script>
 /* ── 팝업 ── */
-function hidePopupNow() {
-  var p = document.getElementById('popup');
-  if (p) p.style.display = 'none';
-}
-try {
-  if (localStorage.getItem('popupClosed') === new Date().toDateString()) {
-    hidePopupNow();
-  }
-} catch (e) {}
-
-function closePopup() {
-  hidePopupNow();
-}
-
-function closeToday() {
-  try {
-    localStorage.setItem('popupClosed', new Date().toDateString());
-  } catch (e) {}
-  hidePopupNow();
-}
+try{ if(localStorage.getItem('popupClosed')===new Date().toDateString()) document.getElementById('popup').style.display='none'; }catch(e){}
+function closePopup(){ document.getElementById('popup').style.display='none'; }
+function closeToday(){ try{localStorage.setItem('popupClosed',new Date().toDateString());}catch(e){} closePopup(); }
 
 /* ── 팝업 드래그 ── */
-(function () {
-  var popup = document.getElementById('popup');
-  var handle = document.getElementById('popupHandle');
-  if (!popup || !handle) return;
-  var drag = false, ox = 0, oy = 0;
-
-  function start(cx, cy) {
-    drag = true;
-    var r = popup.getBoundingClientRect();
-    ox = cx - r.left;
-    oy = cy - r.top;
-    popup.style.transform = 'none';
-    popup.style.left = r.left + 'px';
-    popup.style.top = r.top + 'px';
-  }
-  function move(cx, cy) {
-    if (!drag) return;
-    popup.style.left = (cx - ox) + 'px';
-    popup.style.top = (cy - oy) + 'px';
-  }
-
-  handle.addEventListener('mousedown', function (e) {
-    start(e.clientX, e.clientY);
-    e.preventDefault();
-  });
-  document.addEventListener('mousemove', function (e) {
-    move(e.clientX, e.clientY);
-  });
-  document.addEventListener('mouseup', function () {
-    drag = false;
-  });
-  handle.addEventListener('touchstart', function (e) {
-    if (!e.touches || !e.touches[0]) return;
-    var t = e.touches[0];
-    start(t.clientX, t.clientY);
-  }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (!drag || !e.touches || !e.touches[0]) return;
-    var t = e.touches[0];
-    move(t.clientX, t.clientY);
-    e.preventDefault();
-  }, { passive: false });
-  document.addEventListener('touchend', function () {
-    drag = false;
-  });
+(function(){
+  const popup=document.getElementById('popup'),handle=document.getElementById('popupHandle');
+  let drag=false,ox=0,oy=0;
+  function start(cx,cy){drag=true;const r=popup.getBoundingClientRect();ox=cx-r.left;oy=cy-r.top;popup.style.transform='none';popup.style.left=r.left+'px';popup.style.top=r.top+'px';}
+  function move(cx,cy){if(!drag)return;popup.style.left=(cx-ox)+'px';popup.style.top=(cy-oy)+'px';}
+  handle.addEventListener('mousedown',e=>{start(e.clientX,e.clientY);e.preventDefault();});
+  document.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+  document.addEventListener('mouseup',()=>drag=false);
+  handle.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY);},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!drag)return;const t=e.touches[0];move(t.clientX,t.clientY);e.preventDefault();},{passive:false});
+  document.addEventListener('touchend',()=>drag=false);
 })();
 
 /* ── 히어로 이미지 로드 애니메이션 ── */
-window.addEventListener('load', function () {
-  var bg = document.getElementById('heroBg');
-  if (bg) bg.classList.add('loaded');
-});
+window.addEventListener('load',()=>{document.getElementById('heroBg').classList.add('loaded');});
 
-/* ── 스크롤 NAV & 패럴랙스 ── */
-window.addEventListener('scroll', function () {
-  var nav = document.getElementById('mainNav');
-  if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
-  var el = document.querySelector('[style*="parallax"]');
-  if (el) el.style.setProperty('--parallax', (window.scrollY * 0.3) + 'px');
-}, { passive: true });
+/* ── 스크롤 NAV 효과 ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50);
+  /* 패럴랙스 */
+  const el=document.querySelector('[style*="parallax"]');
+  if(el) el.style.setProperty('--parallax', (window.scrollY*0.3)+'px');
+},{ passive:true });
 
 /* ── 스크롤 reveal 애니메이션 ── */
-if ('IntersectionObserver' in window) {
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.05 });
-  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function (el) {
-    observer.observe(el);
-  });
-} else {
-  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function (el) {
-    el.classList.add('visible');
-  });
-}
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
 
 /* ── 숫자 카운터 ── */
-function animateCounter(el, target, duration) {
-  duration = duration || 1800;
-  var startTime = null;
-  function step(ts) {
-    if (!startTime) startTime = ts;
-    var progress = Math.min((ts - startTime) / duration, 1);
-    var ease = 1 - Math.pow(1 - progress, 4);
-    el.textContent = Math.floor(ease * target).toLocaleString();
-    if (progress < 1) requestAnimationFrame(step);
-    else el.textContent = target.toLocaleString();
+function animateCounter(el,target,duration=1800){
+  let start=0,startTime=null;
+  function step(ts){
+    if(!startTime) startTime=ts;
+    const progress=Math.min((ts-startTime)/duration,1);
+    const ease=1-Math.pow(1-progress,4);
+    el.textContent=Math.floor(ease*target).toLocaleString();
+    if(progress<1) requestAnimationFrame(step);
+    else el.textContent=target.toLocaleString();
   }
   requestAnimationFrame(step);
 }
-if ('IntersectionObserver' in window) {
-  var counterObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('[data-target]').forEach(function (el) {
-          animateCounter(el, parseInt(el.dataset.target, 10));
-        });
-        counterObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.stats').forEach(function (el) {
-    counterObserver.observe(el);
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(el=>{
+        animateCounter(el,parseInt(el.dataset.target));
+      });
+      counterObserver.unobserve(e.target);
+    }
   });
-}
+},{threshold:0.5});
+document.querySelectorAll('.stats').forEach(el=>counterObserver.observe(el));
 
 /* ── FAQ ── */
-function toggleFaq(qEl) {
-  var item = qEl && qEl.parentElement;
-  if (!item) return;
-  var wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(function (f) {
-    f.classList.remove('open');
-  });
-  if (!wasOpen) item.classList.add('open');
+function toggleFaq(qEl){
+  const item=qEl.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
 }
 
-/* ── 채팅 + 카카오톡 오픈채팅 연결 ── */
-var KAKAO_CHAT_URL = 'https://open.kakao.com/o/sznuzxhi';
-var replies = [
-  '채권 금액과 발생 시기를 알려주시면 더 정확한 안내가 가능합니다.',
-  '연락 가능한 번호를 남겨주시면 새한신용정보 일산지사에서 직접 연락드리겠습니다.',
-  '더 빠른 상담은 1800-5549 또는 010-8266-5779로 전화 주세요.',
-  '새한신용정보 일산지사에서 확인 후 신속히 답변드리겠습니다.'
-];
-var ri = 0;
-
-function sendMsg() {
-  var inp = document.getElementById('chatInput');
-  var box = document.getElementById('chatMessages');
-  if (!inp || !box) return;
-  var txt = inp.value.trim();
-  if (!txt) return;
-
-  var u = document.createElement('div');
-  u.className = 'cw-msg user';
-  u.textContent = txt;
-  box.appendChild(u);
-  inp.value = '';
-  box.scrollTop = box.scrollHeight;
-
-  setTimeout(function () {
-    var b = document.createElement('div');
-    b.className = 'cw-msg bot';
-    var replyText = replies[ri++ % replies.length];
-    b.innerHTML =
-      replyText +
-      '<br><a href="' +
-      KAKAO_CHAT_URL +
-      '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;padding:6px 12px;background:#fee500;color:#191919;border-radius:12px;font-size:12px;font-weight:700;text-decoration:none;">💬 카카오톡 오픈채팅 연결</a>';
-    box.appendChild(b);
-    box.scrollTop = box.scrollHeight;
-  }, 700);
+/* ── 채팅 ── */
+const replies=['채권 금액과 발생 시기를 알려주시면 더 정확한 안내가 가능합니다.','연락 가능한 번호를 남겨주시면 새한신용정보 일산지사에서 직접 연락드리겠습니다.','더 빠른 상담은 1800-5549 또는 010-8266-5779로 전화 주세요.','새한신용정보 일산지사에서 확인 후 신속히 답변드리겠습니다.'];
+let ri=0;
+function sendMsg(){
+  const inp=document.getElementById('chatInput'),box=document.getElementById('chatMessages'),txt=inp.value.trim();
+  if(!txt) return;
+  const u=document.createElement('div');u.className='cw-msg user';u.textContent=txt;box.appendChild(u);
+  inp.value='';box.scrollTop=box.scrollHeight;
+  setTimeout(()=>{const b=document.createElement('div');b.className='cw-msg bot';b.textContent=replies[ri++%replies.length];box.appendChild(b);box.scrollTop=box.scrollHeight;},700);
 }
+</script>
+<script>
+  (function(){var w=window;if(w.ChannelIO){return;}var ch=function(){ch.c(arguments);};ch.q=[];ch.c=function(args){ch.q.push(args);};w.ChannelIO=ch;function l(){if(w.ChannelIOInitialized){return;}w.ChannelIOInitialized=true;var s=document.createElement("script");s.type="text/javascript";s.async=true;s.src="https://cdn.channel.io/plugin/ch-plugin-web.js";var x=document.getElementsByTagName("script")[0];if(x.parentNode){x.parentNode.insertBefore(s,x);}}if(document.readyState==="complete"){l();}else{w.addEventListener("DOMContentLoaded",l);w.addEventListener("load",l);}})();
+  ChannelIO('boot', {pluginKey: '051a4984-9c5f-41e2-873e-60fdfc117c1f'});
 </script>
 <script src="js/shs-data.js"></script>
-<script>
-try { if (window.SHS && typeof SHS.applyAll === 'function') SHS.applyAll(); } catch (e) {}
-</script>
+<script>SHS.applyAll();</script>
 </body>
 </html>
+
