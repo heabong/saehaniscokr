@@ -700,22 +700,39 @@ function toggleFaq(qEl){
 }
 
 /* ── 채팅 ── */
-const replies=['채권 금액과 발생 시기를 알려주시면 더 정확한 안내가 가능합니다.','연락 가능한 번호를 남겨주시면 새한신용정보 일산지사에서 직접 연락드리겠습니다.','더 빠른 상담은 1800-5549 또는 010-8266-5779로 전화 주세요.','새한신용정보 일산지사에서 확인 후 신속히 답변드리겠습니다.'];
-let ri=0;
-function sendMsg(){
-  const inp=document.getElementById('chatInput'),box=document.getElementById('chatMessages'),txt=inp.value.trim();
-  if(!txt) return;
-  const u=document.createElement('div');u.className='cw-msg user';u.textContent=txt;box.appendChild(u);
-  inp.value='';box.scrollTop=box.scrollHeight;
-  setTimeout(()=>{const b=document.createElement('div');b.className='cw-msg bot';b.textContent=replies[ri++%replies.length];box.appendChild(b);box.scrollTop=box.scrollHeight;},700);
-}
-</script>
-<script>
-  (function(){var w=window;if(w.ChannelIO){return;}var ch=function(){ch.c(arguments);};ch.q=[];ch.c=function(args){ch.q.push(args);};w.ChannelIO=ch;function l(){if(w.ChannelIOInitialized){return;}w.ChannelIOInitialized=true;var s=document.createElement("script");s.type="text/javascript";s.async=true;s.src="https://cdn.channel.io/plugin/ch-plugin-web.js";var x=document.getElementsByTagName("script")[0];if(x.parentNode){x.parentNode.insertBefore(s,x);}}if(document.readyState==="complete"){l();}else{w.addEventListener("DOMContentLoaded",l);w.addEventListener("load",l);}})();
-  ChannelIO('boot', {pluginKey: '051a4984-9c5f-41e2-873e-60fdfc117c1f'});
-</script>
-<script src="js/shs-data.js"></script>
-<script>SHS.applyAll();</script>
-</body>
-</html>
+/* ── 채팅 ── */
+const KAKAO_CHAT_URL = 'https://open.kakao.com/o/sznuzxhi';
+const replies = [
+  '채권 금액과 발생 시기를 알려주시면 더 정확한 안내가 가능합니다.',
+  '연락 가능한 번호를 남겨주시면 새한신용정보 일산지사에서 직접 연락드리겠습니다.',
+  '더 빠른 상담은 1800-5549 또는 010-8266-5779로 전화 주세요.',
+  '새한신용정보 일산지사에서 확인 후 신속히 답변드리겠습니다.'
+];
+let ri = 0;
 
+function sendMsg() {
+  const inp = document.getElementById('chatInput');
+  const box = document.getElementById('chatMessages');
+  const txt = inp.value.trim();
+  if (!txt) return;
+
+  const u = document.createElement('div');
+  u.className = 'cw-msg user';
+  u.textContent = txt;
+  box.appendChild(u);
+  inp.value = '';
+  box.scrollTop = box.scrollHeight;
+
+  setTimeout(() => {
+    const b = document.createElement('div');
+    b.className = 'cw-msg bot';
+    const replyText = replies[ri++ % replies.length];
+    b.innerHTML =
+      replyText +
+      '<br><a href="' +
+      KAKAO_CHAT_URL +
+      '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;padding:6px 12px;background:#fee500;color:#191919;border-radius:12px;font-size:12px;font-weight:700;text-decoration:none;">💬 카카오톡 오픈채팅 연결</a>';
+    box.appendChild(b);
+    box.scrollTop = box.scrollHeight;
+  }, 700);
+}
