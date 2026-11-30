@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>채팅상담 | 새한신용정보 일산지사</title>
-<meta name="description" content="새한신용정보 일산지사 비대면 채팅상담 — 전화 없이 채팅으로 편하게 상담.">
+<title>채팅상담 | 새한신용정보 일산지사 정팀장</title>
+<meta name="description" content="새한신용정보 일산지사 정팀장 비대면 채팅상담 — 전화 없이 채팅으로 편하게 상담.">
 <link rel="stylesheet" href="../css/common.css">
 <style>
 .chat-page-wrap{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start;}
@@ -98,6 +98,7 @@
           <button class="chat-quick-btn" onclick="quickSend('소멸시효가 걱정됩니다')">⏰ 소멸시효</button>
           <button class="chat-quick-btn" onclick="quickSend('필요한 서류가 무엇인가요?')">📄 필요 서류</button>
           <button class="chat-quick-btn" onclick="quickSend('합법적인 추심인지 궁금합니다')">⚖️ 합법성</button>
+          <button class="chat-quick-btn" style="background:#111;color:#fff;border-color:#111;" onclick="ChannelIO('showMessenger')">💬 실시간 채팅방 이동</button>
         </div>
         <div class="chat-input-row">
           <input class="chat-page-input" id="chatInput" type="text" placeholder="문의 내용을 입력하세요..." onkeydown="if(event.key==='Enter')sendMsg()">
@@ -114,6 +115,7 @@
         <div class="chat-info-item"><span class="ci-icon">🏢</span><div>고객센터<br><a href="tel:031-994-7299">031-994-7299</a></div></div>
         <div class="chat-info-item"><span class="ci-icon">📠</span><div>서류팩스<br>0504-081-5779</div></div>
         <div class="chat-info-item"><span class="ci-icon">✉️</span><div>이메일<br><a href="mailto:jeps@naver.com" style="color:inherit;">jeps@naver.com</a></div></div>
+        <div class="chat-info-item"><span class="ci-icon">💬</span><div>실시간 채팅상담<br><a href="javascript:void(0)" onclick="ChannelIO('showMessenger')" style="color:#e8400c;">채팅방 바로 열기 →</a></div></div>
       </div>
 
       <div class="chat-info-card">
@@ -184,7 +186,21 @@ function addMsg(text, type){
   const box = document.getElementById('chatMsgs');
   const d = document.createElement('div');
   d.className = 'chat-page-msg ' + type;
-  d.innerHTML = text + '<div class="msg-time">' + now() + '</div>';
+
+  if (type === 'bot') {
+    d.innerHTML =
+      text +
+      '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;font-size:12px;color:#666;">' +
+        '더 추가적인 상담을 원하시면 실시간 채팅방으로 이동해 주세요.' +
+        '<button type="button" onclick="ChannelIO(\'showMessenger\')" style="display:block;width:100%;margin-top:8px;padding:9px 14px;border:none;border-radius:10px;background:#e8400c;color:#fff;font-size:13px;font-weight:700;font-family:\'Noto Sans KR\',sans-serif;cursor:pointer;">' +
+          '💬 담당자 실시간 채팅방 이동 →' +
+        '</button>' +
+      '</div>' +
+      '<div class="msg-time">' + now() + '</div>';
+  } else {
+    d.innerHTML = text + '<div class="msg-time">' + now() + '</div>';
+  }
+
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
 }
